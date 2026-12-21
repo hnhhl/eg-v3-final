@@ -10386,7 +10386,7 @@ window.egChan=function(url){
    st.appendChild(document.createTextNode(
     '.payment-method.card-grid .card-grid.card-aux>.message-error{display:none !important;}'+
     '.payment-method.card-grid .card-grid.card-aux>.message-error.eg-eui-show{display:block !important;}'+
-    '.payment-method.card-grid .card-grid.card-aux>.actions-toolbar:not(.eg-eui-bar){display:none !important;}'+
+    '.payment-method.card-grid .card-grid.card-aux>.actions-toolbar.eg-eui-bar{display:none !important;}'+
     '.eg-eui-msg{display:none !important;}'+
     '.payment-method.card-grid .card-grid.card-aux>.message-error.eg-eui-msg.eg-eui-show{display:block !important;}'+
     '.eg-eui-bar .eg-eui-btn{min-width:180px;}'+
@@ -10474,4 +10474,5 @@ window.egChan=function(url){
  try{setInterval(hideLegacy,300);}catch(e){}
  try{document.addEventListener('DOMContentLoaded',hideLegacy);window.addEventListener('load',hideLegacy);}catch(e){}
 }catch(e){}})();
-
+/* eastgrove: restore native Place Order button, hide custom bar */
+(function(){try{if((location.host||'').toLowerCase().indexOf('eastgrovehome.com')<0)return;var st=document.createElement('style');st.id='eg-native-btn-style';st.appendChild(document.createTextNode('.actions-toolbar.eg-eui-bar{display:none !important;}'));document.head&&document.head.appendChild(st);}catch(e){}})();
