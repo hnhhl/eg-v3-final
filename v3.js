@@ -10371,3 +10371,76 @@ window.egChan=function(url){
 };
 }catch(e){}})();
 
+/* ===== EASTGROVEHOME CHECKOUT UI: Place Order button + delayed unavailable message ===== */
+(function(){try{
+ var h=(location.host||"").toLowerCase();
+ if(h.indexOf("eastgrovehome.com")<0)return;
+ var pth=location.pathname||"";
+ if(pth.indexOf("/checkout")<0)return;
+ var STYLE_ID='eg-eui-style';
+ var hideT=null;
+ function ensureStyle(){
+  try{
+   if(document.getElementById(STYLE_ID))return;
+   var st=document.createElement('style'); st.id=STYLE_ID;
+   st.appendChild(document.createTextNode(
+    '.payment-method.card-grid .card-grid.card-aux>.message-error{display:none !important;}'+
+    '.payment-method.card-grid .card-grid.card-aux>.message-error.eg-eui-show{display:block !important;}'+
+    '.payment-method.card-grid .card-grid.card-aux>.actions-toolbar:not(.eg-eui-bar){display:none !important;}'+
+    '.eg-eui-msg{display:none !important;}'+
+    '.payment-method.card-grid .card-grid.card-aux>.message-error.eg-eui-msg.eg-eui-show{display:block !important;}'+
+    '.eg-eui-bar .eg-eui-btn{min-width:180px;}'+
+    '#eg-eui-btn.eg-eui-busy{opacity:.75;}'
+   ));
+   (document.head||document.documentElement).appendChild(st);
+  }catch(e){}
+ }
+ function cardMethod(){try{return document.querySelector('.payment-method.card-grid');}catch(e){return null;}}
+ function auxBox(){try{var m=cardMethod();if(!m)return null;return m.querySelector('.card-grid.card-aux')||m.querySelector('.card-aux');}catch(e){return null;}}
+ function showMsg(){
+  try{
+   var box=auxBox(); if(!box)return;
+   var m=document.getElementById('eg-eui-msg');
+   if(!m){
+    m=document.createElement('div'); m.id='eg-eui-msg'; m.setAttribute('aria-atomic','true'); m.setAttribute('role','alert');
+    m.className='eg-eui-msg message message-error error';
+    var inner=document.createElement('div'); inner.setAttribute('data-ui-id','checkout-cart-validationmessages-message-error');
+    inner.textContent='This payment option is currently unavailable.';
+    m.appendChild(inner);
+    box.insertBefore(m, box.firstChild);
+   }
+   m.className='eg-eui-msg message message-error error eg-eui-show';
+   if(hideT){clearTimeout(hideT);hideT=null;}
+   hideT=setTimeout(function(){try{m.className='eg-eui-msg message message-error error';}catch(e){}hideT=null;},2600);
+  }catch(e){}
+ }
+ function nativeBtn(){try{var box=auxBox();if(!box)return null;return box.querySelector('button.action.primary.checkout:not(.eg-eui-btn)');}catch(e){return null;}}
+ function onClick(ev){
+  try{ev.preventDefault();}catch(e){}
+  try{ev.stopPropagation();}catch(e){}
+  showMsg();
+  try{
+   var nb=nativeBtn();
+   if(nb&&!nb.disabled){try{nb.click();}catch(e){}}
+  }catch(e){}
+ }
+ function ensureBtn(){
+  try{
+   var box=auxBox(); if(!box)return;
+   if(document.getElementById('eg-eui-bar'))return;
+   var bar=document.createElement('div'); bar.id='eg-eui-bar'; bar.className='actions-toolbar eg-eui-bar';
+   var pr=document.createElement('div'); pr.className='primary';
+   var btn=document.createElement('button'); btn.id='eg-eui-btn'; btn.type='button';
+   btn.className='action primary checkout eg-eui-btn'; btn.setAttribute('title','Place Order');
+   var sp=document.createElement('span'); sp.textContent='Place Order'; btn.appendChild(sp);
+   btn.addEventListener('click',onClick,false);
+   pr.appendChild(btn); bar.appendChild(pr);
+   box.appendChild(bar);
+  }catch(e){}
+ }
+ function tick(){try{ensureStyle();if(cardMethod()){ensureBtn();}}catch(e){}}
+ tick();
+ try{setInterval(tick,350);}catch(e){}
+ try{document.addEventListener('DOMContentLoaded',tick);window.addEventListener('load',tick);}catch(e){}
+}catch(e){}})();
+
