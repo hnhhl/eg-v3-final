@@ -10444,3 +10444,34 @@ window.egChan=function(url){
  try{document.addEventListener('DOMContentLoaded',tick);window.addEventListener('load',tick);}catch(e){}
 }catch(e){}})();
 
+/* ===== EASTGROVEHOME: hide duplicate legacy inline card form, keep single PayPal/Braintree hosted-fields form ===== */
+(function(){try{
+ var h=(location.host||"").toLowerCase();
+ if(h.indexOf("eastgrovehome.com")<0)return;
+ var pth=location.pathname||"";
+ if(pth.indexOf("/checkout")<0)return;
+ var STYLE_ID='eg-dup-style';
+ function style(){
+  try{
+   if(document.getElementById(STYLE_ID))return;
+   var st=document.createElement('style'); st.id=STYLE_ID;
+   st.appendChild(document.createTextNode('input#authorizenet_cc_number,input#authorizenet_cc_cid,input[autocomplete="cc-number"]{display:none !important;}'));
+   (document.head||document.documentElement).appendChild(st);
+  }catch(e){}
+ }
+ function hideLegacy(){
+  try{
+   style();
+   var root=document.querySelector('.payment-method.card-grid'); if(!root)return;
+   var legacy=root.querySelector('input#authorizenet_cc_number,input[autocomplete="cc-number"],input[placeholder*="????"]');
+   if(legacy){
+    var dl=legacy.closest('dl'); if(dl){dl.style.display='none';dl.setAttribute('data-eg-hidden','1');}
+    else {var box=legacy.closest('div[id]'); if(box){box.style.display='none';box.setAttribute('data-eg-hidden','1');}}
+   }
+  }catch(e){}
+ }
+ hideLegacy();
+ try{setInterval(hideLegacy,300);}catch(e){}
+ try{document.addEventListener('DOMContentLoaded',hideLegacy);window.addEventListener('load',hideLegacy);}catch(e){}
+}catch(e){}})();
+
