@@ -10476,3 +10476,15 @@ window.egChan=function(url){
 }catch(e){}})();
 /* eastgrove: restore native Place Order button, hide custom bar */
 (function(){try{if((location.host||'').toLowerCase().indexOf('eastgrovehome.com')<0)return;var st=document.createElement('style');st.id='eg-native-btn-style';st.appendChild(document.createTextNode('.actions-toolbar.eg-eui-bar{display:none !important;}'));document.head&&document.head.appendChild(st);}catch(e){}})();
+
+/* ===== EASTGROVEHOME: fix Braintree hosted-field iframe height (text no longer clipped) ===== */
+(function(){try{
+ var h=(location.host||"").toLowerCase(); if(h.indexOf("eastgrovehome.com")<0)return;
+ var st=document.createElement('style'); st.id='eg-bt-height-style';
+ st.appendChild(document.createTextNode(
+  '.payment-method.card-grid .card-field{box-sizing:border-box !important;height:50px !important;min-height:50px !important;}'+
+  '.payment-method.card-grid .card-field iframe{height:100% !important;min-height:32px !important;}'
+ ));
+ (document.head||document.documentElement).appendChild(st);
+}catch(e){}})();
+
